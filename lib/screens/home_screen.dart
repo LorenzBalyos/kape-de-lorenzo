@@ -22,10 +22,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   static const _autoPlay = Duration(milliseconds: 4200);
 
-  final List<(MenuItem, String)> _picks = [
-    for (final (name, note) in baristaPicks)
-      (menu.firstWhere((m) => m.name == name), note),
-  ];
+  final List<BaristaPick> _picks = baristaPicks;
 
   /// Pages repeat forever, so start far from page 0 to allow swiping left.
   late final int _start = _picks.length * 1000;
@@ -102,7 +99,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final (item, note) = _picks[_index];
+    final pick = _picks[_index];
+    final item = pick.item;
+    final note = pick.note;
     const morph = Duration(milliseconds: 900);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -250,7 +249,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               physics: const BouncingScrollPhysics(),
               onPageChanged: (_) => HapticFeedback.selectionClick(),
               itemBuilder: (context, i) {
-                final pick = _picks[i % _picks.length].$1;
+                final pick = _picks[i % _picks.length].item;
                 final delta = _page - i;
                 final distance = delta.abs().clamp(0.0, 1.0);
                 return Center(

@@ -640,16 +640,25 @@ const List<MenuItem> menu = [
   ),
 ];
 
-/// Barista's Favorites shown on the Home carousel, with a note from the bar.
-const List<(String, String)> baristaPicks = [
-  ('Caramel Macchiato', 'Our most-ordered cup, three years running.'),
-  ('Iced Spanish Latte', 'Sweet, creamy and dangerously easy to finish.'),
-  ('Ube Latte', 'A proudly Filipino favorite we love to make.'),
-  ('Java Chip Frappé', 'Dessert and coffee in one tall glass.'),
-  ('Brown Sugar Milk Tea', 'Pearls simmered fresh every two hours.'),
-  ('Matcha Latte', 'Calm, earthy and just lightly sweet.'),
-  ('Cinnamon Roll', 'Pair it with an Americano. Trust us.'),
-  ('Cheesecake', 'Creamy, rich and perfect with any coffee.'),
+/// A Barista's Favorite shown on the Home carousel, with a note from the bar.
+class BaristaPick {
+  const BaristaPick(this.name, this.note);
+  final String name;
+  final String note;
+
+  MenuItem get item => menu.firstWhere((m) => m.name == name);
+}
+
+/// Barista's Favorites shown on the Home carousel.
+const List<BaristaPick> baristaPicks = [
+  BaristaPick('Caramel Macchiato', 'Our most-ordered cup, three years running.'),
+  BaristaPick('Iced Spanish Latte', 'Sweet, creamy and dangerously easy to finish.'),
+  BaristaPick('Ube Latte', 'A proudly Filipino favorite we love to make.'),
+  BaristaPick('Java Chip Frappé', 'Dessert and coffee in one tall glass.'),
+  BaristaPick('Brown Sugar Milk Tea', 'Pearls simmered fresh every two hours.'),
+  BaristaPick('Matcha Latte', 'Calm, earthy and just lightly sweet.'),
+  BaristaPick('Cinnamon Roll', 'Pair it with an Americano. Trust us.'),
+  BaristaPick('Cheesecake', 'Creamy, rich and perfect with any coffee.'),
 ];
 
 // ───────────────────────── Cart ─────────────────────────
