@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Replaced by the value of `flutter build web --base-href`. -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kape De Lorenzo — Coffee Shop App</title>
+  <meta name="description" content="Kape De Lorenzo: a Filipino coffee shop ordering app built with Flutter. Browse the menu, customize drinks, check out with dine in, take out or delivery, and get a real PDF sales invoice.">
+  <meta name="theme-color" content="#2B1B14">
+
+  <!-- Link previews (Facebook, Messenger, LinkedIn, Discord…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kape De Lorenzo — Coffee Shop App">
+  <meta property="og:description" content="Pag malungkot ka, inom ka lang ng kape. A Flutter coffee shop ordering app.">
+  <meta property="og:image" content="icons/Icon-512.png">
+  <meta name="twitter:card" content="summary">
+
+  <!-- iOS / Android home-screen -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Kape De Lorenzo">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #1A110C; }
+    /* Shown while Flutter downloads, then faded out. */
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      background: #1A110C; color: #F6EFE6;
+      font-family: Georgia, 'Times New Roman', serif;
+      transition: opacity .5s ease;
+    }
+    #loading img { width: 84px; height: 84px; animation: pulse 1.6s ease-in-out infinite; }
+    #loading p { margin: 0; letter-spacing: .35em; font-size: 13px; opacity: .8; }
+    #loading.done { opacity: 0; pointer-events: none; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: .85 } 50% { transform: scale(1.08); opacity: 1 } }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <img src="icons/Icon-192.png" alt="Kape De Lorenzo logo">
+    <p>KAPE DE LORENZO</p>
+  </div>
+  <script>
+    // Flutter fires this once the app has drawn its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      el.classList.add('done');
+      setTimeout(function () { el.remove(); }, 600);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
